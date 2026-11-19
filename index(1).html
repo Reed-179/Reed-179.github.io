@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>德的圣诞树</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: near-black night. A painterly snow-capped fir is raised tier by tier from a snowdrift, star and baubles pop on, the greeting rises beneath, snow falls over everything. */
+:root{
+  --sky-top:#0d1222;
+  --sky-bottom:#03040a;
+  --ink:#f7efdc;
+  --gold:#f6c85a;
+  --snow:#eef4ff;
+  --font-latin:"Snell Roundhand","Segoe Script","Apple Chancery",Georgia,"Times New Roman",serif;
+  --font-han:"Kaiti SC","STKaiti","KaiTi","Songti SC","Noto Serif SC",serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{
+  background-color:var(--sky-bottom);
+  background-image:radial-gradient(120% 70% at 50% 0%,var(--sky-top),var(--sky-bottom) 70%);
+  color:var(--ink);
+  font-family:var(--font-han);
+  padding-block:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow:hidden;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;
+  user-select:none;
+}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.scene{
+  position:relative;z-index:1;height:100%;min-height:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(6px,2vh,18px);
+}
+.tree{width:min(100%,400px);max-height:66%;height:auto;flex:0 1 auto;min-height:0;overflow:visible}
+.greet{display:flex;flex-direction:column;align-items:center;gap:.1em;text-align:center}
+.en{
+  margin:0;font-family:var(--font-latin);font-style:italic;font-weight:400;
+  font-size:clamp(34px,10vw,60px);line-height:1.08;letter-spacing:.01em;
+  color:var(--ink);text-shadow:0 0 26px rgba(246,200,90,.38);text-wrap:balance;
+}
+.from{margin:0;font-size:clamp(20px,5.6vw,30px);letter-spacing:.14em;color:var(--gold)}
+.to{margin:0 0 .25em;font-size:clamp(20px,5.6vw,30px);letter-spacing:.14em;color:var(--gold)}
+.from .fr{font-family:var(--font-latin);font-style:italic;letter-spacing:.04em;margin-right:.3em;color:var(--ink);opacity:.85}
+.hint{
+  position:fixed;left:0;right:0;z-index:3;pointer-events:none;
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  text-align:center;font-size:12px;letter-spacing:.22em;color:var(--ink);opacity:.38;
+}
+
+@keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pop{0%{transform:scale(0)}65%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes starIn{from{transform:scale(0) rotate(-140deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.tier{animation:grow .8s cubic-bezier(.22,1.1,.36,1) var(--d,0s) both}
+.pop{animation:pop .5s cubic-bezier(.3,1.4,.5,1) var(--d,0s) both}
+.fade{animation:fadeIn .7s ease var(--d,0s) both}
+.sky-fade{animation:fadeIn 2s ease both}
+.starin{animation:starIn .8s cubic-bezier(.3,1.3,.5,1) var(--d,0s) both}
+.glow{animation:fadeIn .8s ease var(--d,0s) both,pulse 3s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.rays{animation:fadeIn .5s ease var(--d,0s) both,twinkle 1.8s ease-in-out calc(var(--d,0s) + .5s) infinite}
+.rise{animation:rise 1s ease var(--d,0s) both}
+
+@media (prefers-reduced-motion:reduce){
+  .a,.sky-fade{animation:none!important}
+}
+</style>
+
+<canvas id="sky" class="sky-fade" aria-hidden="true"></canvas>
+
+<main class="scene">
+  <svg class="tree" viewBox="0 0 300 345" role="img" aria-label="一棵落满雪的圣诞树，挂着橙色圆球和小脸装饰">
+    <defs>
+      <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9cc63e"/>
+        <stop offset="1" stop-color="#3f7b2b"/>
+      </linearGradient>
+      <radialGradient id="glow">
+        <stop offset="0" stop-color="#ffe08a" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <g class="a tier" style="--d:.2s;transform-origin:150px 318px">
+      <path d="M134 262 L166 262 L171 318 L129 318 Z" fill="#8a6a34"/>
+      <path d="M141 272 L140 314 M150 270 L150 316 M159 272 L161 314" stroke="#6b4f24" stroke-width="3" stroke-linecap="round" opacity=".6" fill="none"/>
+    </g>
+    <g id="mound" class="a fade" style="--d:0s"></g>
+
+    <g id="t1" class="a tier" style="--d:.6s;transform-origin:150px 292px"></g>
+    <g id="t2" class="a tier" style="--d:1.15s;transform-origin:150px 228px"></g>
+    <g id="t3" class="a tier" style="--d:1.7s;transform-origin:150px 170px"></g>
+    <g id="t4" class="a tier" style="--d:2.25s;transform-origin:150px 118px"></g>
+
+    <g id="deco"></g>
+  </svg>
+
+  <div class="greet">
+    <p class="to a rise" style="--d:4.4s">To：小洋</p>
+    <p class="en a rise" style="--d:5s">Merry Christmas!</p>
+    <p class="from a rise" style="--d:5.7s"><span class="fr">from</span>德</p>
+  </div>
+</main>
+
+<div class="hint">轻触屏幕，重放动画</div>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function mk(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) { e.setAttribute(k, attrs[k]); }
+    parent.appendChild(e);
+    return e;
+  }
+  function seeded(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var rnd = seeded(23);
+  function f1(n) { return n.toFixed(1); }
+
+  /* ---- the tree: four drooping tiers, each a furry outline + brush strokes + a rim of snow ---- */
+  var CX = 150;
+  var tiers = [
+    { id: 't1', y0: 172, y1: 292, h: 128, sag: 18 },
+    { id: 't2', y0: 128, y1: 228, h: 98,  sag: 15 },
+    { id: 't3', y0: 84,  y1: 170, h: 72,  sag: 12 },
+    { id: 't4', y0: 48,  y1: 118, h: 48,  sag: 10 }
+  ];
+
+  tiers.forEach(function (t) {
+    var g = document.getElementById(t.id);
+    var H = t.y1 - t.y0, i, s, x, y;
+    function by(px) { var u = (px - CX) / t.h; return t.y1 - t.sag * (1 - u * u); }
+
+    /* furry silhouette */
+    var n = Math.max(6, Math.round(Math.sqrt(t.h * t.h + H * H) / 7));
+    var m = Math.round(t.h * 2 / 6);
+    var pts = [[CX, t.y0]];
+    for (i = 1; i < n; i++) {
+      s = i / n;
+      pts.push([CX - t.h * s - (i % 2 ? rnd() * 2 : 3 + rnd() * 5), t.y0 + H * s + rnd() * 2]);
+    }
+    pts.push([CX - t.h - 3, t.y1 + 1]);
+    for (i = 1; i < m; i++) {
+      x = CX - t.h + 2 * t.h * i / m;
+      pts.push([x, by(x) + 1 + rnd() * 3]);
+    }
+    pts.push([CX + t.h + 3, t.y1 + 1]);
+    for (i = n - 1; i >= 1; i--) {
+      s = i / n;
+      pts.push([CX + t.h * s + (i % 2 ? rnd() * 2 : 3 + rnd() * 5), t.y0 + H * s + rnd() * 2]);
+    }
+    mk('path', {
+      d: 'M' + pts.map(function (p) { return f1(p[0]) + ' ' + f1(p[1]); }).join('L') + 'Z',
+      fill: 'url(#leaf)', stroke: '#6fa534', 'stroke-width': 2, 'stroke-linejoin': 'round'
+    }, g);
+
+    /* brush strokes that follow the slope */
+    var cnt = Math.round(H * t.h / 240);
+    for (i = 0; i < cnt; i++) {
+      y = t.y0 + 6 + rnd() * (H - 16);
+      var half = t.h * (y - t.y0) / H;
+      x = CX + (rnd() * 2 - 1) * half * 0.92;
+      var side = x < CX ? -1 : 1, len = 7 + rnd() * 9;
+      var x2 = x + side * len * (0.5 + rnd() * 0.5), y2 = y + len * (0.5 + rnd() * 0.4);
+      var light = rnd() < 0.55;
+      mk('path', {
+        d: 'M' + f1(x) + ' ' + f1(y) + 'Q' + f1((x + x2) / 2 + side * 2) + ' ' + f1((y + y2) / 2 - 2) + ' ' + f1(x2) + ' ' + f1(y2),
+        fill: 'none', stroke: light ? '#b9dc52' : '#2e6a24', 'stroke-opacity': light ? 0.5 : 0.45,
+        'stroke-width': f1(3 + rnd() * 3), 'stroke-linecap': 'round'
+      }, g);
+    }
+
+    /* snow lying on the slopes */
+    [-1, 1].forEach(function (sd) {
+      var sx = CX + sd * t.h * 0.56, sy = t.y0 + H * 0.56;
+      var ang = Math.atan2(H, sd * t.h) * 180 / Math.PI;
+      mk('ellipse', {
+        cx: f1(sx), cy: f1(sy), rx: f1(9 + rnd() * 5), ry: 3, fill: '#f4f8fc', opacity: 0.9,
+        transform: 'rotate(' + f1(ang) + ' ' + f1(sx) + ' ' + f1(sy) + ')'
+      }, g);
+    });
+
+    /* snow rim along the lower edge: a shaded band, then white drifts */
+    var segs = Math.round(t.h * 2 / 5), d1 = '';
+    for (i = 0; i <= segs; i++) {
+      x = CX - t.h + 2 * t.h * i / segs;
+      d1 += (i ? 'L' : 'M') + f1(x) + ' ' + f1(by(x) - 5);
+    }
+    mk('path', { d: d1, fill: 'none', stroke: '#c4d8ea', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    for (x = CX - t.h + 4; x < CX + t.h - 3; x += 6.5) {
+      var xx = x + rnd() * 3;
+      mk('circle', { cx: f1(xx), cy: f1(by(xx) + 1 + rnd() * 5), r: f1(4 + rnd() * 4.5), fill: '#ffffff' }, g);
+    }
+    [-1, 1].forEach(function (sd) {
+      mk('circle', { cx: f1(CX + sd * t.h), cy: f1(t.y1 + 1), r: 9.5, fill: '#ffffff' }, g);
+      mk('circle', { cx: f1(CX + sd * (t.h - 10)), cy: f1(t.y1 - 3), r: 8, fill: '#ffffff' }, g);
+    });
+  });
+
+  /* snowdrift around the trunk */
+  var mound = document.getElementById('mound');
+  mk('ellipse', { cx: 150, cy: 326, rx: 126, ry: 13, fill: '#c7d9ea' }, mound);
+  mk('ellipse', { cx: 150, cy: 322, rx: 122, ry: 11, fill: '#eef4fa' }, mound);
+  for (var mx = 34; mx < 268; mx += 12) {
+    var mxx = mx + rnd() * 6, near = Math.abs(mxx - 150) < 40;
+    mk('circle', { cx: f1(mxx), cy: f1((near ? 312 : 318) + rnd() * 8), r: f1((near ? 11 : 8) + rnd() * 7), fill: '#ffffff' }, mound);
+  }
+
+  /* decorations */
+  var deco = document.getElementById('deco');
+
+  function ball(x, y, d) {
+    var g = mk('g', { 'class': 'a pop', style: '--d:' + d + 's;transform-origin:' + x + 'px ' + y + 'px' }, deco);
+    mk('rect', { x: x - 1.3, y: y - 7.8, width: 2.6, height: 2.2, fill: '#b8791c' }, g);
+    mk('circle', { cx: x, cy: y, r: 6.2, fill: '#f4a62a' }, g);
+    mk('ellipse', { cx: x - 2, cy: y - 2.3, rx: 1.8, ry: 1.1, fill: '#ffe19a', opacity: 0.85 }, g);
+  }
+  function face(x, y, d) {
+    var g = mk('g', { 'class': 'a pop', style: '--d:' + d + 's;transform-origin:' + x + 'px ' + y + 'px' }, deco);
+    mk('rect', { x: x - 0.9, y: y - 10.4, width: 1.8, height: 3.6, fill: '#f6ecd0' }, g);
+    mk('ellipse', { cx: x, cy: y - 12, rx: 1.2, ry: 1.9, fill: '#ffd24a' }, g);
+    mk('circle', { cx: x, cy: y, r: 6.6, fill: '#fbf7ee', stroke: '#e5dcc7', 'stroke-width': 0.6 }, g);
+    mk('circle', { cx: x - 2.3, cy: y - 0.2, r: 0.95, fill: '#2d2622' }, g);
+    mk('circle', { cx: x + 2.3, cy: y - 0.2, r: 0.95, fill: '#2d2622' }, g);
+    mk('circle', { cx: x - 3.9, cy: y + 1.9, r: 1.3, fill: '#f4a6a6', opacity: 0.7 }, g);
+    mk('circle', { cx: x + 3.9, cy: y + 1.9, r: 1.3, fill: '#f4a6a6', opacity: 0.7 }, g);
+    mk('path', { d: 'M' + (x - 1) + ' ' + (y + 2.2) + ' q1 1 2 0', stroke: '#2d2622', 'stroke-width': 0.6, fill: 'none', 'stroke-linecap': 'round' }, g);
+  }
+  var balls = [[126, 146], [178, 204], [96, 252], [205, 244], [150, 262]];
+  var faces = [[160, 98], [118, 198], [200, 280]];
+  balls.forEach(function (b, i) { ball(b[0], b[1], (3.3 + i * 0.2).toFixed(2)); });
+  faces.forEach(function (f, i) { face(f[0], f[1], (3.7 + i * 0.25).toFixed(2)); });
+
+  /* star on top */
+  mk('circle', { 'class': 'a glow', cx: 150, cy: 38, r: 34, fill: 'url(#glow)', style: '--d:3s;transform-origin:150px 38px' }, deco);
+  var pts = [];
+  for (var k = 0; k < 10; k++) {
+    var a = (-90 + k * 36) * Math.PI / 180, r = k % 2 === 0 ? 13 : 6.4;
+    pts.push((150 + r * Math.cos(a)).toFixed(2) + ',' + (38 + r * Math.sin(a)).toFixed(2));
+  }
+  mk('polygon', { 'class': 'a starin', points: pts.join(' '), fill: '#f7cf4a', stroke: '#f7cf4a', 'stroke-width': 5, 'stroke-linejoin': 'round', style: '--d:3s;transform-origin:150px 38px' }, deco);
+  var rays = mk('g', { 'class': 'a rays', style: '--d:3.5s', stroke: '#ffe58a', 'stroke-width': 2, 'stroke-linecap': 'round' }, deco);
+  [-90, -58, -122, -26, -154].forEach(function (deg) {
+    var rad = deg * Math.PI / 180, r0 = 23, r1 = r0 + (deg === -90 ? 8 : 6);
+    mk('line', { x1: f1(150 + r0 * Math.cos(rad)), y1: f1(38 + r0 * Math.sin(rad)), x2: f1(150 + r1 * Math.cos(rad)), y2: f1(38 + r1 * Math.sin(rad)) }, rays);
+  });
+
+  /* stars and snow */
+  var cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+  var W = 0, H2 = 0, flakes = [], stars = [];
+  var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function setup() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), i;
+    W = window.innerWidth; H2 = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H2 * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cntF = Math.max(55, Math.min(140, Math.round(W * H2 / 8000)));
+    flakes = [];
+    for (i = 0; i < cntF; i++) {
+      var rr = 0.8 + Math.pow(Math.random(), 2) * 2.8;
+      flakes.push({ x: Math.random() * W, y: Math.random() * H2, r: rr, vy: 16 + rr * 13, a: 6 + Math.random() * 16, f: 0.6 + Math.random() * 1.2, p: Math.random() * 6.28, o: 0.5 + 0.45 * (rr / 3.6) });
+    }
+    stars = [];
+    for (i = 0; i < 30; i++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H2 * 0.62, r: 0.4 + Math.random() * 0.8, f: 0.8 + Math.random() * 1.8, p: Math.random() * 6.28 });
+    }
+  }
+
+  var last = 0;
+  function frame(now) {
+    var dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+    last = now;
+    var sec = now / 1000, i, f, st;
+    ctx.clearRect(0, 0, W, H2);
+    ctx.fillStyle = '#ffffff';
+    for (i = 0; i < stars.length; i++) {
+      st = stars[i];
+      ctx.globalAlpha = 0.15 + 0.4 * (0.5 + 0.5 * Math.sin(sec * st.f + st.p));
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.fillStyle = '#eef4ff';
+    for (i = 0; i < flakes.length; i++) {
+      f = flakes[i];
+      f.y += f.vy * dt;
+      f.x += Math.sin(sec * f.f + f.p) * f.a * dt;
+      if (f.y > H2 + 6) { f.y = -6; f.x = Math.random() * W; }
+      if (f.x < -6) f.x = W + 6;
+      if (f.x > W + 6) f.x = -6;
+      ctx.globalAlpha = f.o;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!still) window.requestAnimationFrame(frame);
+  }
+
+  setup();
+  window.requestAnimationFrame(frame);
+  window.addEventListener('resize', function () { setup(); if (still) frame(0); });
+
+  /* tap anywhere to replay the build-up */
+  var anim = Array.prototype.slice.call(document.querySelectorAll('.a'));
+  document.addEventListener('click', function () {
+    anim.forEach(function (e) { e.style.animation = 'none'; });
+    void document.body.offsetWidth;
+    anim.forEach(function (e) { e.style.animation = ''; });
+  });
+})();
+</script>
+
+</body>
+</html>
